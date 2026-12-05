@@ -22,11 +22,27 @@
   # a triple-boot Windows 11 Pro / Linux Mint / NixOS setup.
   boot.loader.grub = {
     enable = true;
-    useOSProber = true;
+    useOSProber = false;
     device = "nodev";
     efiSupport = true;
     configurationLimit = 10;
     extraEntries = ''
+      menuentry "Windows" --class windows {
+        insmod part_gpt
+        insmod fat
+        insmod chain
+        search --no-floppy --fs-uuid --set=root B822-534B
+        chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+      }
+      menuentry "Linux Mint" --class linuxmint {
+        insmod part_gpt
+        insmod ext2
+        search --no-floppy --fs-uuid --set=root 4aa3fc7a-3794-4ff6-9c5e-79d93048d5c0
+        configfile /boot/grub/grub.cfg
+      }
+      menuentry "UEFI Firmware Settings" --class efi {
+        fwsetup
+      }
       menuentry "Restart" {
         reboot
       }
