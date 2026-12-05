@@ -11,7 +11,7 @@ terminal-border: "0"
 
 # Show a countdown message using the label component
 + label {
-  top = 90%+12
+  top = 90%+36
   left = 0%
   width = 100%
   align = "center"

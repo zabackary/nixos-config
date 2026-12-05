@@ -51,7 +51,6 @@
       }
     '';
     # Nice splash screen with Roboto font
-    splashImage = ../../assets/grub-background.png;
     gfxmodeEfi = "1920x1200,auto";
     theme = ../../assets/grub-theme;
   };
