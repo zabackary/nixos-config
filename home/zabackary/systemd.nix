@@ -74,7 +74,7 @@
           if [ "$count" -gt "$max_lines" ]; then
             body="$(printf '%s\n…and %d more' "$body" "$((count - max_lines))")"
           fi
-          ${pkgs.libnotify}/bin/notify-send 'Synced new media for FreeShow' "$body" --icon=dialog-information --urgency=low --app-name=freeshow-media-sync.service
+          ${pkgs.libnotify}/bin/notify-send 'Synced new media for FreeShow' "$body" --icon=dialog-information --urgency=low --app-name="FreeShow media sync (freeshow-media-sync)"
         fi
       '';
     };

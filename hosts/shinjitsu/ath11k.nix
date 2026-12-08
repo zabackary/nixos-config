@@ -27,7 +27,7 @@ let
       maxTries=5
       waitSecs=15
       # Shown as the notification's app name so it's easy to trace back.
-      appName="Wi-fi helper (ath11k-resume-fix)"
+      appName="Wi-Fi helper (ath11k-resume-fix)"
 
       wifi_up() {
         local dev drv
