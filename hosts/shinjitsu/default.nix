@@ -11,6 +11,8 @@
     ./hardware-configuration.nix
     # development tools like node, compilers, etc.
     ./development.nix
+    # workarounds for the ath11k Wi-Fi card
+    ./ath11k.nix
   ];
 
   nixpkgs.overlays = [
@@ -63,30 +65,8 @@
   networking.networkmanager.enable = true;
   networking.firewall.enable = true; # should be on by default anyway
 
-  # There's a hardware (?) issue with the QCNFA765 network card in this laptop
-  # that makes the system lock up after resuming from suspend using the default
-  # ath11k_pci driver. The workaround is to disable the kernel module upon
-  # suspend and re-enable it upon resume.
-  systemd.services.ath11k-suspend-fix = {
-    description = "Disable ath11k_pci on suspend";
-    wantedBy = [ "suspend.target" ];
-    before = [ "suspend.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      User = "root";
-      ExecStart = "/run/current-system/sw/bin/rmmod ath11k_pci";
-    };
-  };
-  systemd.services.ath11k-resume-fix = {
-    description = "Enable ath11k_pci on resume";
-    wantedBy = [ "suspend.target" ];
-    after = [ "suspend.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      User = "root";
-      ExecStart = "/run/current-system/sw/bin/modprobe ath11k_pci";
-    };
-  };
+  # Suspend/resume and init-retry workarounds for the flaky ath11k_pci Wi-Fi
+  # driver live in ./ath11k.nix.
 
   services.avahi = {
     enable = true;
