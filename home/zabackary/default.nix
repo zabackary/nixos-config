@@ -62,7 +62,8 @@
     gnome-disk-utility
     remmina
     rustdesk-flutter
-    rquickshare
+    spotify
+    packet
 
     # keepassxc is system-wide due to Polkit policy syncing.
 
