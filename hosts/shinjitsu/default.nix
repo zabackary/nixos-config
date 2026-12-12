@@ -152,6 +152,9 @@
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
 
+  programs.kdeconnect.enable = true;
+  programs.kdeconnect.openFirewall = false; # primary use is over Tailscale
+
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
