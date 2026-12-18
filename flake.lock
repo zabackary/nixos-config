@@ -9,11 +9,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1795222252,
-        "narHash": "sha256-naIx92KEkZsHm4tUZTLynC0Zw7qT3j/ECH4N4qKwE9M=",
+        "lastModified": 1797469148,
+        "narHash": "sha256-eRZgorvPTjU8f2G3s0OF+tvFi0WShV55aK1/3Q65xao=",
         "owner": "nix-community",
         "repo": "browser-previews",
-        "rev": "bcaf60d35303beea9088a61f5cbead58b69d0287",
+        "rev": "768d91cb6e542c76127554d32753ed3f43001f31",
         "type": "github"
       },
       "original": {
@@ -69,11 +69,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792709690,
+        "lastModified": 1794427683,
         "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "bd4888409339808dbaa94e2358c2c4df74b8e657",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
         "type": "github"
       },
       "original": {
