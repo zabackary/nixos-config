@@ -224,6 +224,7 @@
     imagemagickBig
     inputs.freeshow.packages.${stdenv.hostPlatform.system}.freeshow
     linux-wifi-hotspot
+    ddcutil
 
     # GUI
     keepassxc
@@ -284,6 +285,10 @@
       echo off > /sys/class/sound/ctl-led/mic/mode
     '';
   };
+
+  # monitor brightness
+  hardware.i2c.enable = true;
+  boot.kernelModules = [ "i2c-dev" ];
 
   # Fingerprint
   services.fprintd.enable = true;
