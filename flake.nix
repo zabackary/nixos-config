@@ -45,6 +45,7 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./hosts/shinjitsu
+            ./overlays
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
@@ -62,6 +63,7 @@
         "fish" = lib.homeManagerConfiguration {
           modules = [
             ./home/fish/default.nix
+            ./overlays
           ];
           pkgs = nixpkgs.legacyPackages.aarch64-darwin;
           extraSpecialArgs = {
