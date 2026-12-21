@@ -297,6 +297,45 @@
   # started in user sessions.
   programs.mtr.enable = true;
 
+  # Overrides of remote policy
+  environment.etc."opt/chrome/policies/managed/policies.json".text = builtins.toJSON {
+    "DeveloperToolsAvailability" = 1; # Allow devtools
+    "ExtensionInstallBlocklist" = [ ];
+    "URLBlocklist" = [ ];
+    "WebAppInstallForceList" = [ ];
+    "DisableSafeBrowsingProceedAnyway" = false;
+    "BlockExternalExtensions" = false;
+    "ExtensionDeveloperModeSettings" = 0;
+    "AllowDinosaurEasterEgg" = true; # yesssss
+  };
+  environment.etc."opt/chrome/policies/managed/extension-policy.json".text = builtins.toJSON {
+    # Disable extensions that are forced by remote policy
+    # Remote monitoring eats RAM and I think it's broken on non-ChromeOS :)
+    ExtensionSettings = {
+      "ibcjhamgmcmblefjenjobbidlcddgene" = {
+        # GAT Shield
+        installation_mode = "blocked";
+        blocked_install_message = "Disabled by local policy set by the system administrator.";
+      };
+      "iahekggepbehdlnnhokkdanidllknnip" = {
+        # GAT Teacher Assist
+        installation_mode = "blocked";
+        blocked_install_message = "Disabled by local policy set by the system administrator.";
+      };
+      "djpknfecbncogekjnjppojlaipeobkmo" = {
+        # LockDown Browser: AP Classroom Edition
+        # (doesn't work on non-ChromeOS devices anyways)
+        installation_mode = "blocked";
+        blocked_install_message = "Disabled by local policy set by the system administrator.";
+      };
+      "fnifdkggkcjiaahokngjoajgpboaaojb" = {
+        # Google Docs Exam Environment
+        installation_mode = "blocked";
+        blocked_install_message = "Disabled by local policy set by the system administrator.";
+      };
+    };
+  };
+
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
