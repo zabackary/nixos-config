@@ -4,7 +4,6 @@
     "us.zoom.Zoom"
     "org.gnome.Calculator"
     "org.kde.kdenlive"
-    "org.gnome.Weather"
     "org.libreoffice.LibreOffice"
     "org.gnome.Totem"
     "org.gnome.Music"
