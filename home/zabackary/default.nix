@@ -89,6 +89,7 @@
         temurin-bin-25
       ];
     })
+    newsflash # at this point news is basically a game
 
     # Study
     anki-bin
