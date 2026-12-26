@@ -63,7 +63,7 @@
     remmina
     rustdesk-flutter
     spotify
-    packet
+    # packet # packet stopped compiling
 
     # keepassxc is system-wide due to Polkit policy syncing.
 
